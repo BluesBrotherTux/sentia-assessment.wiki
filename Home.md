@@ -55,7 +55,7 @@ First attempt **creation Storage accounts** failed. 2 reasons:
 
 Decided to **configure Virtual networks** first before continuing with Storage accounts. Calculate required IP ranges used [Subnet Calculator - IP Calculator](http://www.t1shopper.com/tools/calculate/ip-subnet/)
 
-![List of Networks for the 172.16.0.0/12 network (subnet mask 255.240.0.0)](https://drive.google.com/file/d/1C99xK_rImyJD-wgbERBiS_i9N_5vM2MJ/view?usp=sharing)
+[List of Networks for the 172.16.0.0/12 network (subnet mask 255.240.0.0)](https://drive.google.com/file/d/1C99xK_rImyJD-wgbERBiS_i9N_5vM2MJ/view?usp=sharing)
 
 Virtual networks, Create, 
 * 	Address space: 172.16.0.0/12
