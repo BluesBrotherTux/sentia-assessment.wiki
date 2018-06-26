@@ -3,7 +3,7 @@
 ## Summary:
 This is a detailed blog while performing the tasks for the technical assessment for Sentia. It includes my thoughts, assumptions and decisions. As Tim being a man of little words, I can imagine it might be too extended. I approached the request for a roadmap as being a cookbook recipe that can be followed.
 
-This task, my first encounter with Azure configuration, has been an emotional rollercoaster. Feelings of joy were followed by frustration. Success was followed by failure. It took more time than I’ve estimated in advance. Maybe I’m a slow learner. Having another technical assessment to do as well, I’ve decided to stick close to the tasks requested and not to extend nor enhance.
+This task, my first encounter with Azure configuration, has been an emotional rollercoaster. Feelings of joy were followed by frustration. Success was followed by failure. It took more time than I’ve estimated in advance. Maybe I’m a slow learner. Occasionally stepping aside, taking a break and leave the problem as is helps to refresh my thoughts and regain a clear view to solve it. Having another technical assessment to do as well, I’ve decided to stick close to the tasks requested and not to extend nor enhance.
 
 In the end I’ve succeeded in most tasks and created an alternative solution for the task I failed. I hope it’s sufficient because I do like this kind of work and want to do the job.
 
