@@ -7,6 +7,19 @@ This task, my first encounter with Azure configuration, has been an emotional ro
 
 In the end I’ve succeeded in most tasks and created an alternative solution for the task I failed. I hope it’s sufficient because I do like this kind of work and want to do the job.
 
+
+## Objectives:
+Create a deployment script, using template and parameter files, to deploy below-listed items, in a secure manner, to the Azure subscription:
+* 	a Resource Group in West Europe
+* 	a Storage Account in the above created Resource Group, using encryption and a unique name, starting with the prefix 'sentia'
+* 	a Virtual Network in the above created Resource Group with three subnets, using 172.16.0.0/12 as the address prefix
+* 	Apply the following tags to the resource group: Environment='Test', Company='Sentia'
+* 	Create a policy definition using the REST API to restrict the resourcetypes to only allow: compute, network and storage resourcetypes
+* 	Assign the policy definition using the REST API to the subscription and resource group you created previously
+
+Deliverable:
+*	Provide us with a public GitHub repository containing the assignment.
+
 ## Start point:
 Interesting read ups provided by Tim
 
