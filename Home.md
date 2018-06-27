@@ -206,4 +206,4 @@ Tested three scenarios:
 
 
 ## Finish:
-Upload code to github and finish this Wiki
+Commit code to Github and finish this Wiki
