@@ -3,10 +3,9 @@
 ## Summary:
 This is a detailed blog while performing the tasks for the technical assessment for Sentia. It includes my thoughts, assumptions and decisions. As Tim being a man of little words, I can imagine it might be too extended. I approached the request for a roadmap as being a cookbook recipe that can be followed.
 
-This task, my first encounter with Azure configuration, has been an emotional rollercoaster. Feelings of joy were followed by frustration. Success was followed by failure. It took more time than I’ve estimated in advance. Maybe I’m a slow learner. Occasionally stepping aside, taking a break and leave the problem as is helps to refresh my thoughts and regain a clear view to solve it. Having another technical assessment to do as well, I’ve decided to stick close to the tasks requested and not to extend nor enhance.
+This task, my first encounter with Azure configuration, has been a rollercoaster-ride. Feelings of joy were followed by frustration. Success was followed by failure. It took more time than I’ve estimated at forehand, especially I struggled with the policy configuration. Occasionally stepping aside, taking a break and leave the problem as is helps to refresh my thoughts and regain a clear view to solve it. Having another technical assessment to do as well, I’ve decided to stick close to the tasks requested and not to extend nor enhance.
 
-In the end I’ve succeeded in most tasks and created an alternative solution for the task I failed. I hope it’s sufficient because I do like this kind of work and want to do the job.
-
+In the end I’ve succeeded in most tasks and created an alternative solution for the task I failed. I hope it’s sufficient because this is what I like and want to do.
 
 ## Objectives:
 Create a deployment script, using template and parameter files, to deploy below-listed items, in a secure manner, to the Azure subscription:
@@ -96,7 +95,7 @@ Alter subnet-one to add Service endpoint select all services
 * 	Secure transfer required: Enabled because the assessment requires using encryption for the storage account. Having the data encrypted while at rest in the cloud IMHO that does imply encryption data in transit.
 * 	Resource group: Use existing 
 * 	Configure virtual networks: Enabled because that will grant exclusive access to this storage account from the specified virtual network and subnets.
-* 	Virtual network: VN_sentia_assessment_ejvd
+* 	Virtual network: use existing VN_sentia_assessment_ejvd
 * 	Subnets: Select subnet-one and subnet-two
 * 	Automation options, Save as template
 
@@ -107,7 +106,7 @@ Custom deployment, Edit parameters file, Check settings, Agree to terms, Purchas
 Dashboard, Open Resources the just deployed StorageAccount, Add tags for environment, company, purpose and applicant. 
 
 
-**Create a policy definition using the REST API** to restrict the resourcetypes to only allow: compute, network and storage resourcetypes. Tried to define a policy definition that could handle a check on ProviderNamespace to match the resourceType used like Microsoft.Compute* or Microsoft.Network* or Microsoft.Storage*. I did succeed in creating a policy definition and assignment by using the REST API, but the functionality of the solution is not what is intended. I still need to use the checkboxes in the portal to manually select all 99 separate resource types. So it fails on flexibility and robustness. If a resource type is added by Microsoft to the ProviderNamespace it is also excluded from provisioning. I’ve spent hours to come up with a fix but I’ve got no clue. This is one of the reasons why I like to work in a team so I’m able to talk to colleagues for sparring.  The steps I’ve tried are:
+**Create a policy definition using the REST API** to restrict the resourcetypes to only allow: compute, network and storage resourcetypes. Tried to define a policy definition that could handle a check on ProviderNamespace to match the resourceType used like Microsoft.Compute/* or Microsoft.Network/* or Microsoft.Storage/*. I did succeed in creating a policy definition and assignment by using the REST API, but the functionality of the solution is not what is intended. I still need to use the checkboxes in the portal to manually select all 99 separate resource types. So it fails on flexibility and robustness. If a resource type is added by Microsoft to the ProviderNamespace it is also excluded from provisioning. I’ve spent hours to come up with a fix but I’ve got no clue. This is one of the reasons why I like to work in a team so I’m able to talk to colleagues for sparring.  The steps I’ve tried are:
 
 >[Create a policy definition with REST API](https://docs.microsoft.com/en-us/azure/azure-policy/create-manage-policy#create-a-policy-definition-with-rest-api), Open Try it >_  URL-link does not work in Chrome nor FireFox, instead used [Policy Definitions - Create Or Update](https://docs.microsoft.com/en-us/rest/api/resources/policydefinitions/createorupdate), Open Try it >_  REST API shell command and connect to my account.
 
@@ -115,7 +114,7 @@ Dashboard, Open Resources the just deployed StorageAccount, Add tags for environ
 
 > Used [Allowed resource types sample template](https://docs.microsoft.com/en-us/azure/azure-policy/scripts/allowed-res-types) and [Enforce like pattern for naming conventions](https://docs.microsoft.com/en-us/azure/azure-policy/scripts/enforce-like-pattern) to create the body restrictResourceTypesPolicyDefinition.json and Run >,
 
-> * **Body**:
+> * Body:
 
 >> `{
   "properties": {
@@ -136,7 +135,7 @@ Dashboard, Open Resources the just deployed StorageAccount, Add tags for environ
 
 > Response Code: 201	Check in Azure portal, Home > Policy Definitions and look at Authoring Definitions!  PolicyDefinition is created. Exit focus mode
 
-> Assign policy to subscription and resource group
+> **Assign policy** to subscription and resource group
 
 > [Policy Assignments - Create](https://docs.microsoft.com/en-us/rest/api/resources/policyassignments/create), Open Try it >_  REST API shell command and connect to my account.
 
@@ -190,5 +189,21 @@ Although I failed to create a single policy definition by REST API shell I still
 
 Response Code: 201 Succeeded
 
-## Finish:
 
+## Testing:
+
+From checking the Policy, Compliance I discovered I’ve shot myself in the foot, 99 Non-compliant resources within my subscription. Wasn’t even allowed to alter the policy definition anymore. Luckily, I still could delete the policy assignment and gain back control.
+
+Redesigned the Policy Definition for compute, network and storage from a 'not-in-list--Deny' setup to a 'in-list--Audit' setup. Added a fourth Policy Definition, Builtin Allowed Resource Type to the Policy Initiative for the denial of the other resources. 
+
+This complex Policy setup delivers the intended scope. It denies me to create resources outside compute, network or storage, but the 'in-list--Audit' configuration also leads to Non-compliant notifications for allowed resources. I decided to stick with this solution because in my view having an audit on allowed resources is good to keep track of the use of all resources used.
+
+Tested three scenarios:
+* created a SQL database before I reassigned the policy initiative to my subscription. I checked the compliance to see if I get a deny warning for the DB server and database. At first I've got no warnings for neither presence. That confused me a lot. Thought I needed to redesign the policy setup again. Deleted the database resources and checked the compliance again. And all of a sudden the database and DB server appeared as Non-compliant resources. Turns out there is a huge delay in the policy checks, confusing and annoying! But necessary to keep that in mind for next time.
+* create a SQL database with the policy initiative assigned is denied. The error message shows that the policy setup disallows the creation of a database.
+* create a virtual machine that uses the storage and network configured. This is allowed but audited.
+
+
+
+## Finish:
+Upload code to github and finish this Wiki
